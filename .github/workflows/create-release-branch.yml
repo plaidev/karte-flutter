@@ -10,12 +10,31 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Generate GitHub App token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        id: app-token
+        with:
+          # TODO: app-id is deprecated in v3.1.0, rename to client-id
+          app-id: ${{ secrets.APP_TEAM_GITHUB_APP_ID }}
+          private-key: ${{ secrets.APP_TEAM_GITHUB_APP_PRIVATE_KEY }}
+          owner: plaidev
+          repositories: |
+            karte-flutter-dev
+            karte-flutter-tools
+          permission-actions: write
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
       - name: Checkout develop
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           ref: develop
+          persist-credentials: false
       - name: Configure Git
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/plaidev/karte-flutter-dev".insteadOf "https://github.com/plaidev/karte-flutter-dev"
           git config user.email "git@users.noreply.github.com"
           git config user.name "github actions"
           git fetch
@@ -35,17 +54,6 @@ jobs:
       - name: Push release branch
         run: |
           git push origin -u release/${{ steps.date.outputs.date }}
-      - name: Generate GitHub App token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
-        id: app-token
-        with:
-          # TODO: app-id is deprecated in v3.1.0, rename to client-id
-          app-id: ${{ secrets.APP_TEAM_GITHUB_APP_ID }}
-          private-key: ${{ secrets.APP_TEAM_GITHUB_APP_PRIVATE_KEY }}
-          owner: plaidev
-          repositories: |
-            karte-flutter-dev
-            karte-flutter-tools
       - name: Create Pull Request
         id: create_pr
         env:

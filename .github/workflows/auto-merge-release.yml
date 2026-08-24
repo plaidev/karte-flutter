@@ -12,6 +12,7 @@ jobs:
     permissions:
       pull-requests: read
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       completed: ${{ steps.check_completion.outputs.completed }}
     steps:
@@ -31,6 +32,7 @@ jobs:
       contents: write
     needs: [check_that_current_pr_is_complete]
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     if: needs.check_that_current_pr_is_complete.outputs.completed == 'true'
     steps:
       # NOTE: Using GitHub App token to bypass branch protection rules.
@@ -41,6 +43,8 @@ jobs:
           # TODO: app-id is deprecated in v3.1.0, rename to client-id
           app-id: ${{ secrets.APP_TEAM_GITHUB_APP_ID }}
           private-key: ${{ secrets.APP_TEAM_GITHUB_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-workflows: write
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
