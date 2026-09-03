@@ -24,9 +24,6 @@
 #import "karte_core-Swift.h"
 #endif
 
-#define STR_EXPAND(x) #x
-#define STR(x) STR_EXPAND(x)
-
 @implementation KarteCorePlugin
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar>*)registrar {
   [SwiftKarteCorePlugin registerWithRegistrar:registrar];
@@ -36,7 +33,3 @@
   [SwiftKarteCorePlugin _krt_load];
 }
 @end
-
-NSString * KRTFlutterCurrentLibraryVersion(void) {
-    return [NSString stringWithUTF8String:STR(KARTE_FLUTTER_VERSION)];
-}

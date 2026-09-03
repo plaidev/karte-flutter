@@ -64,7 +64,7 @@ public class SwiftKarteCorePlugin: NSObject, FlutterPlugin {
                 if let name = arguments?["name"] as? String {
                     Tracker.track(name, values: values)
                 } else {
-                    Logger.warn(tag: .flutter, message: "Tracker.track didn't get argument 'name', NOP.")
+                    Logger.warn(tag: .flutterCore, message: "Tracker.track didn't get argument 'name', NOP.")
                 }
                 result(nil)
             case "identify":
@@ -81,7 +81,7 @@ public class SwiftKarteCorePlugin: NSObject, FlutterPlugin {
                 if let viewName = arguments?["viewName"] as? String {
                     Tracker.view(viewName, title: arguments?["title"] as? String, values: values)
                 } else {
-                    Logger.warn(tag: .flutter, message: "Tracker.view didn't get argument 'viewName', NOP.")
+                    Logger.warn(tag: .flutterCore, message: "Tracker.view didn't get argument 'viewName', NOP.")
                 }
                 result(nil)
             default:
@@ -94,7 +94,7 @@ public class SwiftKarteCorePlugin: NSObject, FlutterPlugin {
                 if let url = arguments?["url"] as? String {
                     result(UserSync.appendingQueryParameter(url))
                 } else {
-                    Logger.warn(tag: .flutter, message: "UserSync.appendingQueryParameter didn't get argument 'url', return null.")
+                    Logger.warn(tag: .flutterCore, message: "UserSync.appendingQueryParameter didn't get argument 'url', return null.")
                     result(nil)
                 }
             case "getUserSyncScript":
@@ -108,13 +108,16 @@ public class SwiftKarteCorePlugin: NSObject, FlutterPlugin {
     }
 }
 
+// karte_core/pubspec.yamlとの一致はscripts/ci_verify_package_versions.rbで検査されている。
+private let moduleVersion = "2.3.0"
+
 extension SwiftKarteCorePlugin: Library {
     public static var name: String {
         "flutter"
     }
     
     public static var version: String {
-        KRTFlutterCurrentLibraryVersion()
+        moduleVersion
     }
     
     public static var isPublic: Bool {
@@ -133,6 +136,6 @@ extension SwiftKarteCorePlugin: Library {
     }
 }
 
-public extension Logger.Tag {
-    static let flutter = Logger.Tag("FL", version: SwiftKarteCorePlugin.version)
+extension Logger.Tag {
+    static let flutterCore = Logger.Tag("FL-CORE", version: moduleVersion)
 }

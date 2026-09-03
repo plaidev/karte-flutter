@@ -2,11 +2,31 @@
 
 | パッケージ名 | Description | 最新のバージョン |
 | :-- | :-- | :-- |
-| karte_core | イベントトラッキング機能を提供します。 | 2.2.0 |
+| karte_core | イベントトラッキング機能を提供します。 | 2.3.0 |
 | karte_in_app_messaging | アプリ内メッセージ機能を提供します。 | 2.2.0 |
 | karte_notification | プッシュ通知の受信および効果測定機能を提供します。 | 2.2.0 |
-| karte_variables | 設定値配信機能を提供します。 | 2.2.0 |
-| karte_visual_tracking | ビジュアルトラッキング機能を提供します。 | 0.10.0 |
+| karte_variables | 設定値配信機能を提供します。 | 2.3.0 |
+| karte_visual_tracking | ビジュアルトラッキング機能を提供します。 | 0.11.0 |
+
+# Releases - xxxx.xx.xx
+
+### karte_core 2.3.0
+
+**🔨CHANGED**
+
+* ソースコード内での`karte_core`バージョンの取得方法を、プリプロセッサマクロをObjective-Cの関数経由で取得する方式から、Swiftの定数を参照する方式へ変更しました。
+
+### karte_variables 2.3.0
+
+**🔨CHANGED**
+
+* `karte_core` Podへの依存を除去するために、ログ出力の形式を変更しました。
+
+### karte_visual_tracking 0.11.0
+
+**🔨CHANGED**
+
+* `karte_core` Podへの依存を除去するために、ログ出力の形式を変更しました。
 
 # Releases - 2026.06.16
 

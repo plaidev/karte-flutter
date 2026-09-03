@@ -19,7 +19,6 @@ Flutter plugin for KARTE Variables.
   s.source           = { :path => '.' }
   s.source_files = 'Classes/**/*'
   s.dependency 'Flutter'
-  s.dependency 'karte_core'
   s.dependency 'KarteVariables', '= 2.13.0'
   s.platform = :ios, '15.0'
   s.static_framework = true

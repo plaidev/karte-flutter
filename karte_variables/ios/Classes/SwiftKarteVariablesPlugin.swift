@@ -16,7 +16,6 @@
 
 import Flutter
 import KarteCore
-import karte_core
 import KarteVariables
 
 public class SwiftKarteVariablesPlugin: NSObject, FlutterPlugin {
@@ -48,7 +47,7 @@ public class SwiftKarteVariablesPlugin: NSObject, FlutterPlugin {
                 if let key = arguments["key"] as? String {
                     result(Variables.variable(forKey: key).name)
                 } else {
-                    Logger.warn(tag: .flutter, message: "Variables.get didn't get argument 'key', return empty Variable instance.")
+                    Logger.warn(tag: .flutterVariables, message: "Variables.get didn't get argument 'key', return empty Variable instance.")
                     result("")
                 }
             case "trackOpen":
@@ -78,7 +77,7 @@ public class SwiftKarteVariablesPlugin: NSObject, FlutterPlugin {
         case "Variable":
             let name = arguments["name"] as? String ?? ""
             if (name.isEmpty) {
-                Logger.warn(tag: .flutter, message: "Variable has empty name, return default value.")
+                Logger.warn(tag: .flutterVariables, message: "Variable has empty name, return default value.")
             }
             let variable = Variables.variable(forKey: name)
             let defaultValue = arguments["default"]
@@ -112,4 +111,11 @@ public class SwiftKarteVariablesPlugin: NSObject, FlutterPlugin {
         }
         return JSONConvertibleConverter.convert(values)
     }
+}
+
+// karte_variables/pubspec.yamlとの一致はscripts/ci_verify_package_versions.rbで検査されている。
+private let moduleVersion = "2.3.0"
+
+extension Logger.Tag {
+    static let flutterVariables = Logger.Tag("FL-VAR", version: moduleVersion)
 }

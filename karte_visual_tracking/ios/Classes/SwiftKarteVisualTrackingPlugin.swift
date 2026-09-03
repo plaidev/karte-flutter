@@ -16,7 +16,6 @@
 
 import Flutter
 import KarteCore
-import karte_core
 import KarteVisualTracking
 
 internal struct DefaultFlutterAction: ActionProtocol {
@@ -94,7 +93,7 @@ public class SwiftKarteVisualTrackingPlugin: NSObject, FlutterPlugin {
                                                       imageProvider: imageProvider)
                     VisualTracking.handle(actionProtocol: action)
                 } else {
-                    Logger.warn(tag: .flutter, message: "VisualTracking.handle didn't get argument 'actionName', NOP.")
+                    Logger.warn(tag: .flutterVisualTracking, message: "VisualTracking.handle didn't get argument 'actionName', NOP.")
                 }
                 result(nil)
             case "isPaired":
@@ -106,4 +105,11 @@ public class SwiftKarteVisualTrackingPlugin: NSObject, FlutterPlugin {
             result(FlutterMethodNotImplemented)
         }
     }
+}
+
+// karte_visual_tracking/pubspec.yamlとの一致はscripts/ci_verify_package_versions.rbで検査されている。
+private let moduleVersion = "0.11.0"
+
+extension Logger.Tag {
+    static let flutterVisualTracking = Logger.Tag("FL-VT", version: moduleVersion)
 }

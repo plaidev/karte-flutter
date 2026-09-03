@@ -46,8 +46,8 @@ jobs:
           git checkout -b release/${{ steps.date.outputs.date }}
       - name: Update CHANGELOG.md
         run: |
-          if grep -q "XXXX\.XX\.XX" ./CHANGELOG.md; then
-            sed -i "0,/# Releases - XXXX\.XX\.XX/ s/# Releases - XXXX\.XX\.XX/# Releases - $(date '+%Y.%m.%d')/" ./CHANGELOG.md
+          if grep -q "xxxx\.xx\.xx" ./CHANGELOG.md; then
+            sed -i "0,/# Releases - xxxx\.xx\.xx/ s/# Releases - xxxx\.xx\.xx/# Releases - $(date '+%Y.%m.%d')/" ./CHANGELOG.md
             git add ./CHANGELOG.md
             git commit -m "Update CHANGELOG.md"
           fi

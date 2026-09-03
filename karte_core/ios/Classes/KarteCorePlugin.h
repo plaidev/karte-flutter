@@ -18,5 +18,3 @@
 
 @interface KarteCorePlugin : NSObject<FlutterPlugin>
 @end
-
-FOUNDATION_EXPORT NSString * KRTFlutterCurrentLibraryVersion(void);
