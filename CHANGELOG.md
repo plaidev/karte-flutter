@@ -15,6 +15,7 @@
 **🔨CHANGED**
 
 * ソースコード内での`karte_core`バージョンの取得方法を、プリプロセッサマクロをObjective-Cの関数経由で取得する方式から、Swiftの定数を参照する方式へ変更しました。
+* iOSでは、`KarteCorePlugin`のロード時に自動的に呼び出される`+load`メソッドから`KarteApp.register(library:)`を呼び出していましたが、`GeneratedPluginRegistrant.register(with:)`によるFlutterプラグイン登録時に呼び出すよう変更しました。
 
 ### karte_variables 2.3.0
 

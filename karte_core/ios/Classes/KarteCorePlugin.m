@@ -29,7 +29,4 @@
   [SwiftKarteCorePlugin registerWithRegistrar:registrar];
 }
 
-+ (void)load {
-  [SwiftKarteCorePlugin _krt_load];
-}
 @end

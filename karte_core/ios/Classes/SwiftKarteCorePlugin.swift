@@ -19,6 +19,11 @@ import KarteCore
 
 public class SwiftKarteCorePlugin: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
+        // NOTE: `SwiftKarteCorePlugin.configure(app:)`は何もしないため、`KarteApp.setup`の実行タイミングに依存しない。
+        // また、複数のFlutterEngineを使う構成において本メソッドが複数回呼ばれた場合でも、`KarteApp.register(library:)`は同名ライブラリを重複登録しない。
+        // https://github.com/plaidev/karte-ios-sdk/blob/54f41f8a78d31d548980d90ba5b4915b57fc3481/KarteCore/KarteApp.swift#L205-L209
+        KarteApp.register(library: self)
+
         let channel = FlutterMethodChannel(name: "karte_core", binaryMessenger: registrar.messenger())
         let instance = SwiftKarteCorePlugin()
         registrar.addMethodCallDelegate(instance, channel: channel)
@@ -124,15 +129,13 @@ extension SwiftKarteCorePlugin: Library {
         true
     }
     
+    // NOTE: 本メソッドは`KarteApp.setup`の実行時に呼ばれるため、アプリ側の実装によっては、
+    // `KarteApp.setup`の後に`KarteApp.register(library:)`が呼ばれ、本メソッドが呼ばれない場合がある。
+    // そのため、本メソッドへの実装追加は推奨しない。
     public static func configure(app: KarteApp) {
     }
     
     public static func unconfigure(app: KarteApp) {
-    }
-    
-    @objc
-    public class func _krt_load() {
-        KarteApp.register(library: self)
     }
 }
 
