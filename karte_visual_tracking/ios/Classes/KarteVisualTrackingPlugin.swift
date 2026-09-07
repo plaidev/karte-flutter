@@ -36,10 +36,10 @@ internal struct DefaultFlutterAction: ActionProtocol {
     }
 }
 
-public class SwiftKarteVisualTrackingPlugin: NSObject, FlutterPlugin {
+public class KarteVisualTrackingPlugin: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "karte_visual_tracking", binaryMessenger: registrar.messenger())
-        let instance = SwiftKarteVisualTrackingPlugin()
+        let instance = KarteVisualTrackingPlugin()
         registrar.addMethodCallDelegate(instance, channel: channel)
     }
     

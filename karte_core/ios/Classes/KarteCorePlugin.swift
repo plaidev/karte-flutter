@@ -17,15 +17,15 @@
 import Flutter
 import KarteCore
 
-public class SwiftKarteCorePlugin: NSObject, FlutterPlugin {
+public class KarteCorePlugin: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
-        // NOTE: `SwiftKarteCorePlugin.configure(app:)`は何もしないため、`KarteApp.setup`の実行タイミングに依存しない。
+        // NOTE: `KarteCorePlugin.configure(app:)`は何もしないため、`KarteApp.setup`の実行タイミングに依存しない。
         // また、複数のFlutterEngineを使う構成において本メソッドが複数回呼ばれた場合でも、`KarteApp.register(library:)`は同名ライブラリを重複登録しない。
         // https://github.com/plaidev/karte-ios-sdk/blob/54f41f8a78d31d548980d90ba5b4915b57fc3481/KarteCore/KarteApp.swift#L205-L209
         KarteApp.register(library: self)
 
         let channel = FlutterMethodChannel(name: "karte_core", binaryMessenger: registrar.messenger())
-        let instance = SwiftKarteCorePlugin()
+        let instance = KarteCorePlugin()
         registrar.addMethodCallDelegate(instance, channel: channel)
     }
     
@@ -116,7 +116,7 @@ public class SwiftKarteCorePlugin: NSObject, FlutterPlugin {
 // karte_core/pubspec.yamlとの一致はscripts/ci_verify_package_versions.rbで検査されている。
 private let moduleVersion = "2.3.0"
 
-extension SwiftKarteCorePlugin: Library {
+extension KarteCorePlugin: Library {
     public static var name: String {
         "flutter"
     }

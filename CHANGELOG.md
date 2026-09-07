@@ -3,8 +3,8 @@
 | パッケージ名 | Description | 最新のバージョン |
 | :-- | :-- | :-- |
 | karte_core | イベントトラッキング機能を提供します。 | 2.3.0 |
-| karte_in_app_messaging | アプリ内メッセージ機能を提供します。 | 2.2.0 |
-| karte_notification | プッシュ通知の受信および効果測定機能を提供します。 | 2.2.0 |
+| karte_in_app_messaging | アプリ内メッセージ機能を提供します。 | 2.3.0 |
+| karte_notification | プッシュ通知の受信および効果測定機能を提供します。 | 2.3.0 |
 | karte_variables | 設定値配信機能を提供します。 | 2.3.0 |
 | karte_visual_tracking | ビジュアルトラッキング機能を提供します。 | 0.11.0 |
 
@@ -16,18 +16,38 @@
 
 * ソースコード内での`karte_core`バージョンの取得方法を、プリプロセッサマクロをObjective-Cの関数経由で取得する方式から、Swiftの定数を参照する方式へ変更しました。
 * iOSでは、`KarteCorePlugin`のロード時に自動的に呼び出される`+load`メソッドから`KarteApp.register(library:)`を呼び出していましたが、`GeneratedPluginRegistrant.register(with:)`によるFlutterプラグイン登録時に呼び出すよう変更しました。
+* iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
+  * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
+
+### karte_in_app_messaging 2.3.0
+
+**🔨CHANGED**
+
+* iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
+  * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
+
+### karte_notification 2.3.0
+
+**🔨CHANGED**
+
+* iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
+  * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
 
 ### karte_variables 2.3.0
 
 **🔨CHANGED**
 
 * `karte_core` Podへの依存を除去するために、ログ出力の形式を変更しました。
+* iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
+  * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
 
 ### karte_visual_tracking 0.11.0
 
 **🔨CHANGED**
 
 * `karte_core` Podへの依存を除去するために、ログ出力の形式を変更しました。
+* iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
+  * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
 
 # Releases - 2026.06.16
 

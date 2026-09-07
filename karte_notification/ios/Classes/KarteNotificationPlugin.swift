@@ -15,12 +15,13 @@
 //
 
 import Flutter
-import KarteInAppMessaging
+import KarteCore
+import KarteRemoteNotification
 
-public class SwiftKarteInAppMessagingPlugin: NSObject, FlutterPlugin {
+public class KarteNotificationPlugin: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
-        let channel = FlutterMethodChannel(name: "karte_in_app_messaging", binaryMessenger: registrar.messenger())
-        let instance = SwiftKarteInAppMessagingPlugin()
+        let channel = FlutterMethodChannel(name: "karte_notification", binaryMessenger: registrar.messenger())
+        let instance = KarteNotificationPlugin()
         registrar.addMethodCallDelegate(instance, channel: channel)
     }
     
@@ -33,21 +34,30 @@ public class SwiftKarteInAppMessagingPlugin: NSObject, FlutterPlugin {
         let className = classAndMethod[0]
         let methodName = classAndMethod[1]
         switch className {
-        case "InAppMessaging":
+        case "Notification":
             switch methodName {
-            case "isPresenting":
-                result(NSNumber(value: InAppMessaging.shared.isPresenting))
-            case "dismiss":
-                InAppMessaging.shared.dismiss()
-                result(nil)
-            case "suppress":
-                InAppMessaging.shared.suppress()
-                result(nil)
-            case "unsuppress":
-                InAppMessaging.shared.unsuppress()
+            case "registerFCMToken":
+                if let token = (call.arguments as? [String:Any?])?["fcmToken"] as? String {
+                    KarteApp.registerFCMToken(token)
+                }
                 result(nil)
             default:
-                result(FlutterMethodNotImplemented)
+                let message = (call.arguments as? [String:Any?])?["data"] as? [String:
+                    Any]
+                let notification = RemoteNotification(userInfo: message ?? [:])
+                switch methodName {
+                case "canHandle":
+                    result(NSNumber(value: notification != nil))
+                case "handle":
+                    result(NSNumber(value: notification?.handle() ?? false))
+                case "track":
+                    notification?.track()
+                    result(nil)
+                case "url":
+                    result(notification?.url?.absoluteString)
+                default:
+                    result(FlutterMethodNotImplemented)
+                }
             }
         default:
             result(FlutterMethodNotImplemented)

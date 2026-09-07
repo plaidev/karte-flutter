@@ -18,10 +18,10 @@ import Flutter
 import KarteCore
 import KarteVariables
 
-public class SwiftKarteVariablesPlugin: NSObject, FlutterPlugin {
+public class KarteVariablesPlugin: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "karte_variables", binaryMessenger: registrar.messenger())
-        let instance = SwiftKarteVariablesPlugin()
+        let instance = KarteVariablesPlugin()
         registrar.addMethodCallDelegate(instance, channel: channel)
     }
     
