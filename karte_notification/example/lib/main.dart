@@ -9,10 +9,14 @@ import 'package:karte_notification/karte_notification.dart' as krt;
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+
+  FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
+
   runApp(MyApp());
 }
 
-Future<dynamic> myBackgroundMessageHandler(RemoteMessage message) async {
+@pragma('vm:entry-point')
+Future<void> myBackgroundMessageHandler(RemoteMessage message) async {
   // Called when received notification on background only Android
   print('myBackgroundMessageHandler $message');
   var karteNotification = await krt.Notification.create(message);
@@ -40,11 +44,10 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
-  void checkInitialMessage() async {
-    RemoteMessage? message =
-        await FirebaseMessaging.instance.getInitialMessage();
+  Future<void> _handleInitialMessage() async {
+    final message = await _firebaseMessaging.getInitialMessage();
     // Called when app launch by tap notification on iOS
-    print("checkInitialMessage: $message");
+    print("_handleInitialMessage: $message");
     updateState(log: "\nonLaunch");
     if (message == null) return;
     var karteNotification = await krt.Notification.create(message);
@@ -58,8 +61,7 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
 
-    checkInitialMessage();
-    FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
+    _handleInitialMessage();
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       // Called when received notification on foreground
       print("onMessage: $message");
