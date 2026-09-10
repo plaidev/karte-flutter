@@ -343,3 +343,8 @@ Karte-Info.plist
 
 # melos
 pubspec_overrides.yaml
+
+# Swift Package Manager (plugin iOS packages)
+.build/
+.swiftpm/
+Package.resolved

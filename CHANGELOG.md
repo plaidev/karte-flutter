@@ -12,6 +12,10 @@
 
 ### karte_core 2.3.0
 
+**🎉FEATURE**
+
+* iOSでSwift Package Managerを利用できるようにしました。既存のCocoaPodsによる利用も継続できます。
+
 **🔨CHANGED**
 
 * ソースコード内での`karte_core`バージョンの取得方法を、プリプロセッサマクロをObjective-Cの関数経由で取得する方式から、Swiftの定数を参照する方式へ変更しました。
@@ -21,12 +25,20 @@
 
 ### karte_in_app_messaging 2.3.0
 
+**🎉FEATURE**
+
+* iOSでSwift Package Managerを利用できるようにしました。既存のCocoaPodsによる利用も継続できます。
+
 **🔨CHANGED**
 
 * iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
   * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
 
 ### karte_notification 2.3.0
+
+**🎉FEATURE**
+
+* iOSでSwift Package Managerを利用できるようにしました。既存のCocoaPodsによる利用も継続できます。
 
 **🔨CHANGED**
 
@@ -35,6 +47,10 @@
 
 ### karte_variables 2.3.0
 
+**🎉FEATURE**
+
+* iOSでSwift Package Managerを利用できるようにしました。既存のCocoaPodsによる利用も継続できます。
+
 **🔨CHANGED**
 
 * `karte_core` Podへの依存を除去するために、ログ出力の形式を変更しました。
@@ -42,6 +58,10 @@
   * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
 
 ### karte_visual_tracking 0.11.0
+
+**🎉FEATURE**
+
+* iOSでSwift Package Managerを利用できるようにしました。既存のCocoaPodsによる利用も継続できます。
 
 **🔨CHANGED**
 

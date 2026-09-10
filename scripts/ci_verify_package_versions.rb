@@ -4,9 +4,9 @@ require "yaml"
 
 repo_root = File.expand_path("..", __dir__)
 packages = {
-  "karte_core" => "karte_core/ios/Classes/KarteCorePlugin.swift",
-  "karte_variables" => "karte_variables/ios/Classes/KarteVariablesPlugin.swift",
-  "karte_visual_tracking" => "karte_visual_tracking/ios/Classes/KarteVisualTrackingPlugin.swift"
+  "karte_core" => "karte_core/ios/karte_core/Sources/karte_core/KarteCorePlugin.swift",
+  "karte_variables" => "karte_variables/ios/karte_variables/Sources/karte_variables/KarteVariablesPlugin.swift",
+  "karte_visual_tracking" => "karte_visual_tracking/ios/karte_visual_tracking/Sources/karte_visual_tracking/KarteVisualTrackingPlugin.swift"
 }
 
 # 各パッケージのpubspec.yamlとソースコード中のmoduleVersionが一致することを検査する。
