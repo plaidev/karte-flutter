@@ -20,7 +20,7 @@ Flutter plugin for KARTE In-app Messaging.
   s.source_files = 'karte_in_app_messaging/Sources/karte_in_app_messaging/**/*.swift'
   s.dependency 'Flutter'
   # NOTE: Keep this module version in sync with the version bundled by the tag specified in Package.swift.
-  s.dependency 'KarteInAppMessaging', '= 2.26.0'
+  s.dependency 'KarteInAppMessaging', '= 2.28.0'
   s.platform = :ios, '15.0'
   s.static_framework = true
 

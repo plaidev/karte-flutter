@@ -22,6 +22,11 @@
 * iOSでは、`KarteCorePlugin`のロード時に自動的に呼び出される`+load`メソッドから`KarteApp.register(library:)`を呼び出していましたが、`GeneratedPluginRegistrant.register(with:)`によるFlutterプラグイン登録時に呼び出すよう変更しました。
 * iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
   * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
+* ネイティブSDKのバージョンを更新しました:
+  * iOS: KarteCore 2.36.0 → 2.38.0
+    * 詳細は [iOS SDK Release Notes](https://app.developers.karte.io/ios-sdk/release-notes-ios-sdk) を参照してください
+  * Android: core 2.34.0 → 2.35.0
+    * 詳細は [Android SDK Release Notes](https://app.developers.karte.io/android-sdk/release-notes-android-sdk) を参照してください
 
 ### karte_in_app_messaging 2.3.0
 
@@ -33,6 +38,11 @@
 
 * iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
   * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
+* ネイティブSDKのバージョンを更新しました:
+  * iOS: KarteInAppMessaging 2.26.0 → 2.28.0
+    * 詳細は [iOS SDK Release Notes](https://app.developers.karte.io/ios-sdk/release-notes-ios-sdk) を参照してください
+  * Android: inappmessaging 2.27.0 → 2.29.0
+    * 詳細は [Android SDK Release Notes](https://app.developers.karte.io/android-sdk/release-notes-android-sdk) を参照してください
 
 ### karte_notification 2.3.0
 
@@ -44,6 +54,9 @@
 
 * iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
   * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
+* ネイティブSDKのバージョンを更新しました:
+  * iOS: KarteRemoteNotification 2.14.0 → 2.15.0
+    * 詳細は [iOS SDK Release Notes](https://app.developers.karte.io/ios-sdk/release-notes-ios-sdk) を参照してください
 
 ### karte_variables 2.3.0
 
@@ -56,6 +69,9 @@
 * `karte_core` Podへの依存を除去するために、ログ出力の形式を変更しました。
 * iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
   * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
+* ネイティブSDKのバージョンを更新しました:
+  * iOS: KarteVariables 2.13.0 → 2.14.0
+    * 詳細は [iOS SDK Release Notes](https://app.developers.karte.io/ios-sdk/release-notes-ios-sdk) を参照してください
 
 ### karte_visual_tracking 0.11.0
 
@@ -68,6 +84,9 @@
 * `karte_core` Podへの依存を除去するために、ログ出力の形式を変更しました。
 * iOSのFlutterプラグイン実装を、Objective-Cのwrapper経由でSwiftコードを呼び出す方式から、Swiftで直接実装する方式へ変更しました。
   * 既存のiOSプロジェクトで、本バージョン以降への更新後にObj-C wrapperに関するビルドエラーが発生する場合は、`flutter clean`を実行してから再度ビルドしてください。
+* ネイティブSDKのバージョンを更新しました:
+  * iOS: KarteVisualTracking 2.14.0 → 2.15.0
+    * 詳細は [iOS SDK Release Notes](https://app.developers.karte.io/ios-sdk/release-notes-ios-sdk) を参照してください
 
 # Releases - 2026.06.16
 
