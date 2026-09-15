@@ -17,10 +17,10 @@ Flutter plugin for KARTE Variables.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Your Company' => 'email@example.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
+  s.source_files = 'karte_variables/Sources/karte_variables/**/*.swift'
   s.dependency 'Flutter'
-  s.dependency 'karte_core'
-  s.dependency 'KarteVariables', '= 2.13.0'
+  # NOTE: Keep this module version in sync with the version bundled by the tag specified in Package.swift.
+  s.dependency 'KarteVariables', '= 2.14.0'
   s.platform = :ios, '15.0'
   s.static_framework = true
 

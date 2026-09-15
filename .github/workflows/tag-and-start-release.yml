@@ -13,10 +13,12 @@ jobs:
       actions: write # Required to trigger publish.yml workflow
       contents: write # Required to create and push git tags
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     if: github.repository == 'plaidev/karte-flutter'
     steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
+          persist-credentials: false
           fetch-depth: 0
       - name: Install Flutter
         working-directory: ${{ runner.temp }}
@@ -35,7 +37,10 @@ jobs:
           echo "$HOME/.pub-cache/bin" >> $GITHUB_PATH
           dart pub global run melos bootstrap
       - name: Configure Git
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/plaidev/karte-flutter".insteadOf "https://github.com/plaidev/karte-flutter"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
       - name: Create tags
@@ -55,14 +60,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Notify Slack on success
         if: success()
-        uses: rtCamp/action-slack-notify@e31e87e03dd19038e411e38ae27cbad084a90661 # v2.3.3
+        uses: rtCamp/action-slack-notify@33ca3be66c6f378fe1610fd1d5258632dbed5e58 # v2.4.0
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
           SLACK_MESSAGE: 'Release tagging workflow completed successfully'
           SLACK_COLOR: success
       - name: Notify Slack on failure
         if: failure()
-        uses: rtCamp/action-slack-notify@e31e87e03dd19038e411e38ae27cbad084a90661 # v2.3.3
+        uses: rtCamp/action-slack-notify@33ca3be66c6f378fe1610fd1d5258632dbed5e58 # v2.4.0
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
           SLACK_MESSAGE: 'Release tagging workflow failed'

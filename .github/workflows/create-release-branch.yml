@@ -10,12 +10,31 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Generate GitHub App token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        id: app-token
+        with:
+          # TODO: app-id is deprecated in v3.1.0, rename to client-id
+          app-id: ${{ secrets.APP_TEAM_GITHUB_APP_ID }}
+          private-key: ${{ secrets.APP_TEAM_GITHUB_APP_PRIVATE_KEY }}
+          owner: plaidev
+          repositories: |
+            karte-flutter-dev
+            karte-flutter-tools
+          permission-actions: write
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
       - name: Checkout develop
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           ref: develop
+          persist-credentials: false
       - name: Configure Git
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/plaidev/karte-flutter-dev".insteadOf "https://github.com/plaidev/karte-flutter-dev"
           git config user.email "git@users.noreply.github.com"
           git config user.name "github actions"
           git fetch
@@ -27,24 +46,14 @@ jobs:
           git checkout -b release/${{ steps.date.outputs.date }}
       - name: Update CHANGELOG.md
         run: |
-          if grep -q "XXXX\.XX\.XX" ./CHANGELOG.md; then
-            sed -i "0,/# Releases - XXXX\.XX\.XX/ s/# Releases - XXXX\.XX\.XX/# Releases - $(date '+%Y.%m.%d')/" ./CHANGELOG.md
+          if grep -q "xxxx\.xx\.xx" ./CHANGELOG.md; then
+            sed -i "0,/# Releases - xxxx\.xx\.xx/ s/# Releases - xxxx\.xx\.xx/# Releases - $(date '+%Y.%m.%d')/" ./CHANGELOG.md
             git add ./CHANGELOG.md
             git commit -m "Update CHANGELOG.md"
           fi
       - name: Push release branch
         run: |
           git push origin -u release/${{ steps.date.outputs.date }}
-      - name: Generate GitHub App token
-        uses: actions/create-github-app-token@7e473efe3cb98aa54f8d4bac15400b15fad77d94 # v2.2.0
-        id: app-token
-        with:
-          app-id: ${{ secrets.APP_TEAM_GITHUB_APP_ID }}
-          private-key: ${{ secrets.APP_TEAM_GITHUB_APP_PRIVATE_KEY }}
-          owner: plaidev
-          repositories: |
-            karte-flutter-dev
-            karte-flutter-tools
       - name: Create Pull Request
         id: create_pr
         env:
@@ -78,7 +87,7 @@ jobs:
             --field sdk_branch=release/${{ steps.date.outputs.date }}
       - name: Notify Slack on success
         if: success()
-        uses: rtCamp/action-slack-notify@e31e87e03dd19038e411e38ae27cbad084a90661 # v2.3.3
+        uses: rtCamp/action-slack-notify@33ca3be66c6f378fe1610fd1d5258632dbed5e58 # v2.4.0
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
           SLACK_MESSAGE: |
@@ -87,7 +96,7 @@ jobs:
           SLACK_COLOR: success
       - name: Notify Slack on failure
         if: failure()
-        uses: rtCamp/action-slack-notify@e31e87e03dd19038e411e38ae27cbad084a90661 # v2.3.3
+        uses: rtCamp/action-slack-notify@33ca3be66c6f378fe1610fd1d5258632dbed5e58 # v2.4.0
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
           SLACK_MESSAGE: |

@@ -1,20 +1,22 @@
 name: Pull Request Check
-
 on:
   pull_request:
-
 env:
   FLUTTER_VERSION: 3.35.7
   FLUTTER_CHANNEL: 'stable'
   # SHA256 checksum from https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json
   FLUTTER_SHA256: 146df531f9ac6a11a918013c1a70faafc053d4811c8cb69a413fd70748d51c3d
-
 jobs:
   pr-check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
     steps:
       - name: checkout
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
       - name: Install flutter
         working-directory: ${{ runner.temp }}
         env:

@@ -17,15 +17,14 @@ Flutter plugin for KARTE Core.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Your Company' => 'email@example.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
+  s.source_files = 'karte_core/Sources/karte_core/**/*.swift'
   s.dependency 'Flutter'
-  s.dependency 'KarteCore', '= 2.36.0'
+  # NOTE: Keep this module version in sync with the version bundled by the tag specified in Package.swift.
+  s.dependency 'KarteCore', '= 2.38.0'
   s.platform = :ios, '15.0'
   s.static_framework = true
 
   # Flutter.framework does not contain a i386 slice. Only x86_64 simulators are supported.
-  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'VALID_ARCHS[sdk=iphonesimulator*]' => 'x86_64',
-    'GCC_PREPROCESSOR_DEFINITIONS' => 'KARTE_FLUTTER_VERSION=' + s.version.to_s
-  }
+  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'VALID_ARCHS[sdk=iphonesimulator*]' => 'x86_64' }
   s.swift_version = '5.1'
 end
