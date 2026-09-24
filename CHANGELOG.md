@@ -496,7 +496,7 @@
 
 * Null-Safetyに対応しました。
 * 依存するfirebase_messagingのバージョンを10.0.1以降に変更しました。
-  これに伴い破壊的な変更が含まれています。詳しくは[アップグレードガイド](https://app.developers.karte.io/flutter-sdk/upgrade-guide-flutter-sdk)を参照してください。
+  これに伴い破壊的な変更が含まれています。`Notification.create()`等のメソッドの引数が`Map<String, dynamic>`から`RemoteMessage`へ変更されました。
 
 ### karte_variables 0.2.0
 
