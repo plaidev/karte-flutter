@@ -20,7 +20,7 @@ Flutter plugin for KARTE Visual Tracking.
   s.source_files = 'karte_visual_tracking/Sources/karte_visual_tracking/**/*.swift'
   s.dependency 'Flutter'
   # NOTE: Keep this module version in sync with the version bundled by the tag specified in Package.swift.
-  s.dependency 'KarteVisualTracking', '= 2.15.0'
+  s.dependency 'KarteVisualTracking', '= 2.16.0'
   s.platform = :ios, '15.0'
   s.static_framework = true
 

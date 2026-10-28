@@ -1,39 +1,106 @@
 PODS:
+  - Firebase/CoreOnly (12.6.0):
+    - FirebaseCore (~> 12.6.0)
+  - Firebase/Messaging (12.6.0):
+    - Firebase/CoreOnly
+    - FirebaseMessaging (~> 12.6.0)
+  - firebase_core (4.3.0):
+    - Firebase/CoreOnly (= 12.6.0)
+    - Flutter
+  - firebase_messaging (16.1.0):
+    - Firebase/Messaging (= 12.6.0)
+    - firebase_core
+    - Flutter
+  - FirebaseCore (12.6.0):
+    - FirebaseCoreInternal (~> 12.6.0)
+    - GoogleUtilities/Environment (~> 8.1)
+    - GoogleUtilities/Logger (~> 8.1)
+  - FirebaseCoreInternal (12.6.0):
+    - "GoogleUtilities/NSData+zlib (~> 8.1)"
+  - FirebaseInstallations (12.6.0):
+    - FirebaseCore (~> 12.6.0)
+    - GoogleUtilities/Environment (~> 8.1)
+    - GoogleUtilities/UserDefaults (~> 8.1)
+    - PromisesObjC (~> 2.4)
+  - FirebaseMessaging (12.6.0):
+    - FirebaseCore (~> 12.6.0)
+    - FirebaseInstallations (~> 12.6.0)
+    - GoogleDataTransport (~> 10.1)
+    - GoogleUtilities/AppDelegateSwizzler (~> 8.1)
+    - GoogleUtilities/Environment (~> 8.1)
+    - GoogleUtilities/Reachability (~> 8.1)
+    - GoogleUtilities/UserDefaults (~> 8.1)
+    - nanopb (~> 3.30910.0)
   - Flutter (1.0.0)
-  - karte_core (2.3.0):
+  - GoogleDataTransport (10.1.1):
+    - nanopb (~> 3.30910.0)
+    - PromisesObjC (~> 2.4)
+  - GoogleUtilities/AppDelegateSwizzler (8.1.5):
+    - GoogleUtilities/Environment
+    - GoogleUtilities/Logger
+    - GoogleUtilities/Network
+    - GoogleUtilities/Privacy
+  - GoogleUtilities/Environment (8.1.5):
+    - GoogleUtilities/Privacy
+  - GoogleUtilities/Logger (8.1.5):
+    - GoogleUtilities/Environment
+    - GoogleUtilities/Privacy
+  - GoogleUtilities/Network (8.1.5):
+    - GoogleUtilities/Logger
+    - "GoogleUtilities/NSData+zlib"
+    - GoogleUtilities/Privacy
+    - GoogleUtilities/Reachability
+  - "GoogleUtilities/NSData+zlib (8.1.5)":
+    - GoogleUtilities/Privacy
+  - GoogleUtilities/Privacy (8.1.5)
+  - GoogleUtilities/Reachability (8.1.5):
+    - GoogleUtilities/Logger
+    - GoogleUtilities/Privacy
+  - GoogleUtilities/UserDefaults (8.1.5):
+    - GoogleUtilities/Logger
+    - GoogleUtilities/Privacy
+  - karte_core (2.4.0):
     - Flutter
-    - KarteCore (= 2.36.0)
-  - karte_in_app_messaging (2.3.0):
+    - KarteCore (= 2.41.0)
+  - karte_in_app_messaging (2.4.0):
     - Flutter
-    - KarteInAppMessaging (= 2.26.0)
-  - karte_notification (2.3.0):
+    - KarteInAppMessaging (= 2.30.0)
+  - karte_notification (2.4.0):
     - Flutter
-    - KarteRemoteNotification (= 2.14.0)
-  - karte_variables (2.3.0):
+    - KarteRemoteNotification (= 2.16.0)
+  - karte_variables (2.4.0):
     - Flutter
-    - KarteVariables (= 2.13.0)
-  - karte_visual_tracking (0.11.0):
+    - KarteVariables (= 2.15.0)
+  - karte_visual_tracking (0.12.0):
     - Flutter
-    - KarteVisualTracking (= 2.14.0)
-  - KarteCore (2.36.0):
+    - KarteVisualTracking (= 2.16.0)
+  - KarteCore (2.41.0):
     - KarteUtilities (~> 3.13)
-  - KarteInAppMessaging (2.26.0):
+  - KarteInAppMessaging (2.30.0):
     - KarteCore (~> 2.32)
     - KarteUtilities (~> 3.14)
-  - KarteRemoteNotification (2.14.0):
+  - KarteRemoteNotification (2.16.0):
     - KarteCore (~> 2.32)
     - KarteUtilities (~> 3.14)
-  - KarteUtilities (3.15.0):
-    - KarteUtilities/standard (= 3.15.0)
-  - KarteUtilities/standard (3.15.0)
-  - KarteVariables (2.13.0):
+  - KarteUtilities (3.18.0):
+    - KarteUtilities/standard (= 3.18.0)
+  - KarteUtilities/standard (3.18.0)
+  - KarteVariables (2.15.0):
     - KarteCore (~> 2.32)
     - KarteUtilities (~> 3.14)
-  - KarteVisualTracking (2.14.0):
+  - KarteVisualTracking (2.16.0):
     - KarteCore (~> 2.32)
     - KarteUtilities (~> 3.14)
+  - nanopb (3.30910.0):
+    - nanopb/decode (= 3.30910.0)
+    - nanopb/encode (= 3.30910.0)
+  - nanopb/decode (3.30910.0)
+  - nanopb/encode (3.30910.0)
+  - PromisesObjC (2.4.1)
 
 DEPENDENCIES:
+  - firebase_core (from `.symlinks/plugins/firebase_core/ios`)
+  - firebase_messaging (from `.symlinks/plugins/firebase_messaging/ios`)
   - Flutter (from `Flutter`)
   - karte_core (from `.symlinks/plugins/karte_core/ios`)
   - karte_in_app_messaging (from `.symlinks/plugins/karte_in_app_messaging/ios`)
@@ -43,14 +110,27 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
+    - Firebase
+    - FirebaseCore
+    - FirebaseCoreInternal
+    - FirebaseInstallations
+    - FirebaseMessaging
+    - GoogleDataTransport
+    - GoogleUtilities
     - KarteCore
     - KarteInAppMessaging
     - KarteRemoteNotification
     - KarteUtilities
     - KarteVariables
     - KarteVisualTracking
+    - nanopb
+    - PromisesObjC
 
 EXTERNAL SOURCES:
+  firebase_core:
+    :path: ".symlinks/plugins/firebase_core/ios"
+  firebase_messaging:
+    :path: ".symlinks/plugins/firebase_messaging/ios"
   Flutter:
     :path: Flutter
   karte_core:
@@ -65,18 +145,29 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/karte_visual_tracking/ios"
 
 SPEC CHECKSUMS:
+  Firebase: a451a7b61536298fd5cbfe3a746fd40443a50679
+  firebase_core: ba00a168e719694f38960502ceb560285603d073
+  firebase_messaging: bf0e29321927edc02a563c984dbfa5b063864b15
+  FirebaseCore: 0e38ad5d62d980a47a64b8e9301ffa311457be04
+  FirebaseCoreInternal: 69bf1306a05b8ac43004f6cc1f804bb7b05b229e
+  FirebaseInstallations: 631b38da2e11a83daa4bfb482f79d286a5dfa7ad
+  FirebaseMessaging: a61bc42dcab3f7a346d94bbb54dab2c9435b18b2
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
-  karte_core: 4c7035b4f7b378ed991e4eb8f2919d39ac24f934
-  karte_in_app_messaging: fa5be32940eb2da7e6c85308669501df02c35fe7
-  karte_notification: 68d59541fb4c688150474f4803eb9da43b9b43e9
-  karte_variables: 360764832bcb776b08ad1e25e7fdbccd285f3fd2
-  karte_visual_tracking: 806e691f7b3226c4e18a45d4a108d8f0c5ea3a62
-  KarteCore: 0d2909fa488db2e022201f075d1598c0aabb8049
-  KarteInAppMessaging: 5125c5717d8294f7472fd05a922e4963ae95d173
-  KarteRemoteNotification: 77c911f0d95e6233f3109e97a382c09c7abc29d3
-  KarteUtilities: abb23242f622423b53e576b4c20350787510d870
-  KarteVariables: c1f0a7547b80eb40d2e59cb67cb2e2ac85513660
-  KarteVisualTracking: ce05518062a7b22422c43d0e43659a687e307807
+  GoogleDataTransport: a24e58982ab3ba2f64d79613e027fe7f57e88539
+  GoogleUtilities: 7dc09b3fa9ecb5c2298b952313d14628b61b9da3
+  karte_core: 86e66c828c4fcf1931c0df639d8893d4348dd41c
+  karte_in_app_messaging: 7b28d3d836755b1220338b1910947184af782e4a
+  karte_notification: 666d52f44e445898ab3a4a4c35e098162b5d4678
+  karte_variables: 6ce45186e6fb09c110ecaca78ccd24a4fb2b39f0
+  karte_visual_tracking: c6c46d040b3ff176ce7a15353c1a9cb7a984f840
+  KarteCore: 873c1c797a8e840eda32c706e83fd7ca287bf22c
+  KarteInAppMessaging: 9bedc4df0a3e42ed4069f6c58eb0c37013b8dcf9
+  KarteRemoteNotification: dce78b770963f7cc37bf29cb020bc6ba1b7360dd
+  KarteUtilities: 39822aa1e10a689340997fabfb2fb97225f17661
+  KarteVariables: 2fbfae27686d733ad9e4324706e4b5259dcb3a3e
+  KarteVisualTracking: f2736e6e49eb4c3903d2f29ab56bfb1af5816fa1
+  nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
+  PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
 
 PODFILE CHECKSUM: 57c8aed26fba39d3ec9424816221f294a07c58eb
 

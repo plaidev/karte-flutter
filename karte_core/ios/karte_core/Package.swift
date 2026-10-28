@@ -13,7 +13,7 @@ let package = Package(
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
         // NOTE: Choose a tag whose bundled module versions match the podspec's pins (`= x.y.z`).
         // NOTE: Use `exact:` to fix the SDK tag and prevent automatic upgrades during dependency resolution.
-        .package(url: "https://github.com/plaidev/karte-ios-sdk", exact: "2.35.0")
+        .package(url: "https://github.com/plaidev/karte-ios-sdk", exact: "2.38.0")
     ],
     targets: [
         .target(

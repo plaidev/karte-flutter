@@ -37,5 +37,5 @@ android {
 }
 
 dependencies {
-    implementation 'io.karte.android:inappmessaging:2.29.0'
+    implementation 'io.karte.android:inappmessaging:2.30.0'
 }

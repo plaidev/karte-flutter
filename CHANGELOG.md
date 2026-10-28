@@ -2,11 +2,59 @@
 
 | パッケージ名 | Description | 最新のバージョン |
 | :-- | :-- | :-- |
-| karte_core | イベントトラッキング機能を提供します。 | 2.3.0 |
-| karte_in_app_messaging | アプリ内メッセージ機能を提供します。 | 2.3.0 |
-| karte_notification | プッシュ通知の受信および効果測定機能を提供します。 | 2.3.0 |
-| karte_variables | 設定値配信機能を提供します。 | 2.3.0 |
-| karte_visual_tracking | ビジュアルトラッキング機能を提供します。 | 0.11.0 |
+| karte_core | イベントトラッキング機能を提供します。 | 2.4.0 |
+| karte_in_app_messaging | アプリ内メッセージ機能を提供します。 | 2.4.0 |
+| karte_notification | プッシュ通知の受信および効果測定機能を提供します。 | 2.4.0 |
+| karte_variables | 設定値配信機能を提供します。 | 2.4.0 |
+| karte_visual_tracking | ビジュアルトラッキング機能を提供します。 | 0.12.0 |
+
+# Releases - xxxx.xx.xx
+
+### karte_core 2.4.0
+
+**🔨CHANGED**
+
+* ネイティブSDKのバージョンを更新しました:
+  * iOS: KarteCore 2.38.0 → 2.41.0
+    * 詳細は [iOS SDK Release Notes](https://app.developers.karte.io/ios-sdk/release-notes-ios-sdk) を参照してください
+  * Android: core 2.35.0 → 2.36.0
+    * 詳細は [Android SDK Release Notes](https://app.developers.karte.io/android-sdk/release-notes-android-sdk) を参照してください
+
+### karte_in_app_messaging 2.4.0
+
+**🔨CHANGED**
+
+* ネイティブSDKのバージョンを更新しました:
+  * iOS: KarteInAppMessaging 2.28.0 → 2.30.0
+    * 詳細は [iOS SDK Release Notes](https://app.developers.karte.io/ios-sdk/release-notes-ios-sdk) を参照してください
+  * Android: inappmessaging 2.29.0 → 2.30.0
+    * 詳細は [Android SDK Release Notes](https://app.developers.karte.io/android-sdk/release-notes-android-sdk) を参照してください
+
+### karte_notification 2.4.0
+
+**🔨CHANGED**
+
+* ネイティブSDKのバージョンを更新しました:
+  * iOS: KarteRemoteNotification 2.15.0 → 2.16.0
+    * 詳細は [iOS SDK Release Notes](https://app.developers.karte.io/ios-sdk/release-notes-ios-sdk) を参照してください
+  * Android: notifications 2.18.0 → 2.19.0
+    * 詳細は [Android SDK Release Notes](https://app.developers.karte.io/android-sdk/release-notes-android-sdk) を参照してください
+
+### karte_variables 2.4.0
+
+**🔨CHANGED**
+
+* ネイティブSDKのバージョンを更新しました:
+  * iOS: KarteVariables 2.14.0 → 2.15.0
+    * 詳細は [iOS SDK Release Notes](https://app.developers.karte.io/ios-sdk/release-notes-ios-sdk) を参照してください
+
+### karte_visual_tracking 0.12.0
+
+**🔨CHANGED**
+
+* ネイティブSDKのバージョンを更新しました:
+  * iOS: KarteVisualTracking 2.15.0 → 2.16.0
+    * 詳細は [iOS SDK Release Notes](https://app.developers.karte.io/ios-sdk/release-notes-ios-sdk) を参照してください
 
 # Releases - 2026.09.15
 

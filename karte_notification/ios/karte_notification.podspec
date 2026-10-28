@@ -20,7 +20,7 @@ Flutter plugin for KARTE Notification.
   s.source_files = 'karte_notification/Sources/karte_notification/**/*.swift'
   s.dependency 'Flutter'
   # NOTE: Keep this module version in sync with the version bundled by the tag specified in Package.swift.
-  s.dependency 'KarteRemoteNotification', '= 2.15.0'
+  s.dependency 'KarteRemoteNotification', '= 2.16.0'
   s.platform = :ios, '15.0'
   s.static_framework = true
 

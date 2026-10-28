@@ -114,7 +114,7 @@ public class KarteVariablesPlugin: NSObject, FlutterPlugin {
 }
 
 // karte_variables/pubspec.yamlとの一致はscripts/ci_verify_package_versions.rbで検査されている。
-private let moduleVersion = "2.3.0"
+private let moduleVersion = "2.4.0"
 
 extension Logger.Tag {
     static let flutterVariables = Logger.Tag("FL-VAR", version: moduleVersion)
