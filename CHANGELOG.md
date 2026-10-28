@@ -8,7 +8,7 @@
 | karte_variables | 設定値配信機能を提供します。 | 2.4.0 |
 | karte_visual_tracking | ビジュアルトラッキング機能を提供します。 | 0.12.0 |
 
-# Releases - xxxx.xx.xx
+# Releases - 2026.10.28
 
 ### karte_core 2.4.0
 
