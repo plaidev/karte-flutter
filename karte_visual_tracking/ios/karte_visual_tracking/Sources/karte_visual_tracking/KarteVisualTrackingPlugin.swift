@@ -108,7 +108,7 @@ public class KarteVisualTrackingPlugin: NSObject, FlutterPlugin {
 }
 
 // karte_visual_tracking/pubspec.yamlとの一致はscripts/ci_verify_package_versions.rbで検査されている。
-private let moduleVersion = "0.11.0"
+private let moduleVersion = "0.12.0"
 
 extension Logger.Tag {
     static let flutterVisualTracking = Logger.Tag("FL-VT", version: moduleVersion)
