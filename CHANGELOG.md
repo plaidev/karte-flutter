@@ -583,3 +583,5 @@
 * 初回リリース
 
 - chore: add changelog entry for workflow probe (i16024)
+
+- chore: add changelog entry for workflow probe (i16024)
