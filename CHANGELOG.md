@@ -581,3 +581,5 @@
 ### karte_variables 0.1.0
 
 * 初回リリース
+
+- chore: add changelog entry for workflow probe (i16024)
